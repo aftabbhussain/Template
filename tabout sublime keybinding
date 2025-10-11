@@ -1,0 +1,37 @@
+[
+    // Tab Out of (), [], '', and ""
+    {
+        "keys": ["tab"],
+        "command": "move",
+        "args": {"by": "characters", "forward": true},
+        "context": [
+            // Check if the next character is ), ], ', or "
+            {
+                "key": "following_text",
+                "operator": "regex_contains",
+                "operand": "^[)\\]\"']", // Updated regex to include quotes
+                "match_all": true
+            },
+            // Prevent interference with code snippets and auto-complete acceptance
+            {
+                "key": "auto_complete_visible",
+                "operator": "equal",
+                "operand": false
+            }
+        ]
+    },
+
+    // Prevent 'tab' from accepting auto-complete suggestions.
+    // The auto-complete suggestion will only be accepted with 'enter'.
+    {
+        "keys": ["tab"],
+        "command": "hide_auto_complete",
+        "context": [
+            {
+                "key": "auto_complete_visible",
+                "operator": "equal",
+                "operand": true
+            }
+        ]
+    }
+]
